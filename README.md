@@ -43,18 +43,15 @@ No se incluyen tokens ni identificadores reales. La integración queda pendiente
 4. En WhatsApp Manager crea una plantilla aprobada de tipo **Utility**, nombre `solicitud_recibida`, idioma `es_MX`, con cinco variables de cuerpo en este orden:
 
    ```text
-   Nueva solicitud de asesoría - MAX Asesoría Empresarial
-
-   Nombre: {{1}}
-   Servicio solicitado: {{2}}
-   Fecha de registro: {{3}}
-   Teléfono: {{4}}
-   Correo: {{5}}
-
-   Revisa la solicitud en administración.
+   Nueva solicitud de asesoría - MAX
+   Nombre completo: {{1}}
+   Correo electrónico: {{2}}
+   Teléfono: {{3}}
+   Servicio de interés: {{4}}
+   ¿Cómo podemos ayudarte?: {{5}}
    ```
 
-   Envía ejemplos de valores de muestra al solicitar la aprobación de la plantilla. La plantilla anterior de siete variables no coincide con este mensaje: crea y aprueba la plantilla de cinco variables antes de enviar; si Meta no permite reutilizar el nombre, actualiza `WHATSAPP_TEMPLATE_NAME` al nombre aprobado nuevo. Si eliges otro idioma, actualiza también `WHATSAPP_TEMPLATE_LANGUAGE`.
+   Envía ejemplos de valores de muestra al solicitar la aprobación de la plantilla. Si hay una plantilla antigua bajo ese nombre, actualízala o crea y aprueba una nueva con este contenido; actualiza `WHATSAPP_TEMPLATE_NAME` si cambia el nombre. Si eliges otro idioma, actualiza también `WHATSAPP_TEMPLATE_LANGUAGE`. El correo recibe el mismo texto y los mismos cinco datos.
 5. Define `WHATSAPP_API_VERSION` con una versión Graph API activa que esté admitida por tu aplicación. Sustituye el ejemplo `vXX.0`; mientras siga así la integración no enviará mensajes.
 6. En modo de pruebas, agrega el destinatario a la lista de números permitidos y usa las credenciales de prueba proporcionadas por Meta. Comprueba el envío antes de cambiar a producción.
 

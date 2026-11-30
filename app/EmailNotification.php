@@ -34,32 +34,6 @@ final class EmailNotification
         }
 
         $subject = 'Nueva solicitud de asesoría - MAX Asesoría Empresarial';
-        $bodyLines = [
-            'Hola,',
-            'Tienes una nueva solicitud de asesoría en MAX Asesoría Empresarial.',
-            '',
-        ];
-        $fields = [
-            'Nombre' => $request['nombre'] ?? null,
-            'Servicio solicitado' => $request['servicio'] ?? null,
-            'Fecha de registro' => null,
-            'Teléfono' => $request['telefono'] ?? null,
-            'Correo' => $request['correo'] ?? null,
-        ];
-        if (!empty($request['fecha_registro'])) {
-            $timestamp = strtotime((string) $request['fecha_registro']);
-            $fields['Fecha de registro'] = $timestamp === false ? null : date('d/m/Y H:i', $timestamp);
-        }
-        foreach ($fields as $label => $value) {
-            if ($value !== null && trim((string) $value) !== '') {
-                $bodyLines[] = $label . ': ' . (string) $value;
-            }
-        }
-        $bodyLines = array_merge($bodyLines, [
-            '',
-            'Revisa la solicitud en administración para darle seguimiento.',
-            'MAX Asesoría Empresarial',
-        ]);
         $mail = new PHPMailer(true);
         $mail->isSMTP();
         $mail->Host = $smtpHost;
@@ -78,7 +52,7 @@ final class EmailNotification
             $mail->addReplyTo((string) $request['correo']);
         }
         $mail->Subject = $subject;
-        $mail->Body = implode("\r\n", $bodyLines);
+        $mail->Body = SubmissionNotificationMessage::format($request);
         $mail->send();
 
         return ['sent' => true, 'error' => null];

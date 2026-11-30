@@ -26,10 +26,10 @@ final class WhatsAppCloudApi
 
         $parameters = [
             (string) $request['nombre'],
-            (string) $request['servicio'],
-            date('d/m/Y H:i', strtotime((string) $request['fecha_registro'])),
-            (string) $request['telefono'],
             (string) $request['correo'],
+            (string) $request['telefono'],
+            (string) $request['servicio'],
+            (string) $request['descripcion'],
         ];
         $payload = [
             'messaging_product' => 'whatsapp',
