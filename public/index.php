@@ -223,6 +223,8 @@ $router->add('GET', '/', static function (): void {
         .contact-item span { color: var(--blue); }
         .contact-item a, .contact-item strong { font-size: .9rem; overflow-wrap: anywhere; }
         .sample-note { grid-column: 1 / -1; margin: 0 !important; color: var(--muted) !important; font-size: .72rem; text-align: center; }
+        .mascot-corner { display: flex; justify-content: flex-end; margin-top: 10px; }
+        .mascot-corner img { display: block; width: auto; height: 94px; max-width: 24vw; object-fit: contain; filter: drop-shadow(0 5px 7px rgba(0, 0, 0, .16)); }
         .view-tabs { display: none; }
         .view-content { padding-top: 12px; }
         .footer { padding: 12px 0 16px; }
@@ -466,6 +468,7 @@ $router->add('GET', '/', static function (): void {
         :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
         @media (max-width: 520px) {
             .brand-logo { width: 165px; max-width: 48vw; }
+            .mascot-corner img { height: 72px; max-width: 30vw; }
         }
     </style>
 </head>
@@ -513,6 +516,7 @@ $router->add('GET', '/', static function (): void {
                         <div class="proof-item"><strong>Misión</strong><span>Ayudar a las organizaciones a prevenir riesgos y proteger a las personas mediante asesoría especializada, capacitación y soluciones responsables.</span></div>
                         <div class="proof-item"><strong>Visión</strong><span>Ser una firma confiable y reconocida por su profesionalismo, claridad técnica y compromiso con la seguridad.</span></div>
                     </div>
+                    <div class="mascot-corner"><img src="max-logo-transparent.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
                 </section>
                 <section class="info-panel" id="panel-servicios" data-panel="servicios" hidden>
                     <template data-hero>
@@ -529,6 +533,7 @@ $router->add('GET', '/', static function (): void {
                         <article class="service"><span class="service-number">07 / FORMACIÓN</span><h3>Manejo de ambulancia</h3><p>Curso de manejo de ambulancia con certificación.</p></article>
                         <article class="service"><span class="service-number">08 / PERITAJE</span><h3>Firma pericial</h3><p>Servicios de firma pericial para documentación y dictámenes técnicos.</p></article>
                     </div>
+                    <div class="mascot-corner"><img src="max-logo-transparent.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
                 </section>
                 <section class="info-panel" id="panel-metodo" data-panel="metodo" hidden>
                     <template data-hero>
@@ -541,6 +546,7 @@ $router->add('GET', '/', static function (): void {
                         <article class="process-step"><h3>Propuesta y documentación</h3><p>Preparamos medidas y documentos con criterios técnicos claros.</p></article>
                         <article class="process-step"><h3>Acompañamiento</h3><p>Orientamos sobre la atención de requisitos y siguientes pasos.</p></article>
                     </div>
+                    <div class="mascot-corner"><img src="max-logo-transparent.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
                 </section>
                 <section class="info-panel" id="panel-contacto" data-panel="contacto" hidden>
                     <template data-hero>
@@ -567,6 +573,7 @@ $router->add('GET', '/', static function (): void {
                             </form>
                         </div>
                     </div>
+                    <div class="mascot-corner"><img src="max-logo-transparent.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
                     <footer class="compact-footer">
                         <p><strong>MAX</strong> · Asesoría Empresarial Especializada<br>Prevención, seguridad y confianza.</p>
                         <nav aria-label="Navegación del pie de página">
