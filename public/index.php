@@ -187,7 +187,14 @@ $router->add('GET', '/', static function (): void {
         .hero-grid { grid-template-columns: 1fr .9fr; gap: 46px; transition: opacity .42s ease, transform .42s cubic-bezier(.22, 1, .36, 1); }
         .hero-grid.is-changing { opacity: 0; transform: translateY(5px); }
         .hero-copy { position: relative; display: flex; align-items: center; flex-direction: column; text-align: center; }
-        .hero-copy::before { position: absolute; top: 50%; left: clamp(-190px, -17vw, -110px); width: clamp(100px, 14vw, 160px); aspect-ratio: 1; background: url("parrot-sections.jpeg") center / contain no-repeat; content: ""; mix-blend-mode: multiply; pointer-events: none; transform: translateY(-50%); }
+        .hero-copy { --parrot-size: clamp(150px, 16vw, 190px); min-width: 0; padding-left: calc(var(--parrot-size) + 14px); }
+        .hero-copy::before { position: absolute; top: 50%; left: 0; width: var(--parrot-size); aspect-ratio: 1; background: url("parrot-sections-transparent.png") center / contain no-repeat; content: ""; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, .18)); pointer-events: none; transform: translateY(-50%); }
+        .hero-copy > h1, .hero-copy > .lead { width: 100%; min-width: 0; }
+        @media (prefers-reduced-motion: no-preference) {
+            .hero-copy::before { animation: parrot-arrive .8s ease-out both, parrot-float 5s .8s ease-in-out infinite; }
+            @keyframes parrot-arrive { from { opacity: 0; left: -14px; } to { opacity: 1; left: 0; } }
+            @keyframes parrot-float { 0%, 100% { transform: translateY(-50%); } 50% { transform: translateY(calc(-50% - 5px)); } }
+        }
         .hero-copy .eyebrow { justify-content: center; }
         h1 { max-width: 610px; margin: 17px 0 13px; color: var(--blue); font-size: clamp(3rem, 5.2vw, 4.7rem); }
         .lead { max-width: 500px; margin-bottom: 20px; font-size: .98rem; line-height: 1.65; }
@@ -226,7 +233,8 @@ $router->add('GET', '/', static function (): void {
             .stage { min-height: calc(100svh - 100px); gap: 20px; padding-top: 22px; }
             .hero { padding: 0; }
             .hero-grid { grid-template-columns: 1fr .9fr; gap: 24px; }
-            .hero-copy::before { left: -62px; width: clamp(48px, 8vw, 64px); }
+            .hero-copy::before { left: 0; width: var(--parrot-size); }
+            .hero-copy { --parrot-size: clamp(64px, 12vw, 96px); padding-left: calc(var(--parrot-size) + 10px); }
             h1 { font-size: clamp(2.5rem, 6vw, 3.6rem); }
             .hero-visual { min-height: 0; aspect-ratio: .95; }
             .view-content { min-height: 190px; }
@@ -238,7 +246,9 @@ $router->add('GET', '/', static function (): void {
             .stage { min-height: calc(100svh - 112px); align-content: start; gap: 15px; padding-top: 24px; padding-bottom: 16px; }
             .hero { padding: 0; }
             .hero-grid { grid-template-columns: 1fr; gap: 17px; }
-            .hero-copy::before { left: -16px; width: clamp(32px, 9vw, 40px); }
+            .hero-copy::before { left: 0; width: var(--parrot-size); }
+            .hero-copy { --parrot-size: clamp(48px, 14vw, 72px); padding: calc(var(--parrot-size) + 35px) 0 0; }
+            .hero-copy::before { top: 55px; transform: none; }
             h1 { max-width: 390px; margin: 12px 0 8px; font-size: clamp(2.65rem, 12vw, 3.35rem); }
             .lead { max-width: 390px; margin-bottom: 12px; font-size: .9rem; line-height: 1.5; }
             .actions { display: none; }
@@ -396,6 +406,10 @@ $router->add('GET', '/', static function (): void {
             .compact-footer { grid-template-columns: 1fr; }
             .compact-footer nav { justify-content: start; }
         }
+        @media (max-width: 520px) and (prefers-reduced-motion: no-preference) {
+            .hero-copy::before { animation: parrot-arrive .8s ease-out both, parrot-float-mobile 5s .8s ease-in-out infinite; }
+            @keyframes parrot-float-mobile { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        }
         html, body { background: var(--white); color: var(--black); }
         body { --ink: var(--black); --muted: var(--black); --paper: var(--white); --line: var(--accent-blue); }
         h1, h2, h3, .eyebrow, .about-note, .contact-item span { color: var(--black); }
@@ -443,8 +457,6 @@ $router->add('GET', '/', static function (): void {
         .contact-checks, .contact-layout .sample-note { color: var(--black) !important; }
         .contact-item, .compact-footer { border-color: var(--accent-blue); }
         .compact-footer { color: var(--black); }
-        .mascot-corner { display: flex; justify-content: flex-end; margin-top: 10px; }
-        .mascot-corner img { display: block; width: auto; height: 94px; max-width: 24vw; object-fit: contain; filter: drop-shadow(0 5px 7px rgba(0, 0, 0, .16)); }
         .view-tab { color: var(--black); }
         .view-tab:hover, .view-tab[aria-selected="true"] { border-bottom-color: var(--accent-blue); color: var(--black); }
         .hero-visual { border: 2px solid var(--accent-blue); }
@@ -454,7 +466,6 @@ $router->add('GET', '/', static function (): void {
         :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
         @media (max-width: 520px) {
             .brand-logo { width: 165px; max-width: 48vw; }
-            .mascot-corner img { height: 72px; max-width: 30vw; }
         }
     </style>
 </head>
@@ -502,7 +513,6 @@ $router->add('GET', '/', static function (): void {
                         <div class="proof-item"><strong>Misión</strong><span>Ayudar a las organizaciones a prevenir riesgos y proteger a las personas mediante asesoría especializada, capacitación y soluciones responsables.</span></div>
                         <div class="proof-item"><strong>Visión</strong><span>Ser una firma confiable y reconocida por su profesionalismo, claridad técnica y compromiso con la seguridad.</span></div>
                     </div>
-                    <div class="mascot-corner"><img src="max-parrot.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
                 </section>
                 <section class="info-panel" id="panel-servicios" data-panel="servicios" hidden>
                     <template data-hero>
@@ -519,7 +529,6 @@ $router->add('GET', '/', static function (): void {
                         <article class="service"><span class="service-number">07 / FORMACIÓN</span><h3>Manejo de ambulancia</h3><p>Curso de manejo de ambulancia con certificación.</p></article>
                         <article class="service"><span class="service-number">08 / PERITAJE</span><h3>Firma pericial</h3><p>Servicios de firma pericial para documentación y dictámenes técnicos.</p></article>
                     </div>
-                    <div class="mascot-corner"><img src="max-parrot.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
                 </section>
                 <section class="info-panel" id="panel-metodo" data-panel="metodo" hidden>
                     <template data-hero>
@@ -532,7 +541,6 @@ $router->add('GET', '/', static function (): void {
                         <article class="process-step"><h3>Propuesta y documentación</h3><p>Preparamos medidas y documentos con criterios técnicos claros.</p></article>
                         <article class="process-step"><h3>Acompañamiento</h3><p>Orientamos sobre la atención de requisitos y siguientes pasos.</p></article>
                     </div>
-                    <div class="mascot-corner"><img src="max-parrot.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
                 </section>
                 <section class="info-panel" id="panel-contacto" data-panel="contacto" hidden>
                     <template data-hero>
@@ -559,7 +567,6 @@ $router->add('GET', '/', static function (): void {
                             </form>
                         </div>
                     </div>
-                    <div class="mascot-corner"><img src="max-parrot.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
                     <footer class="compact-footer">
                         <p><strong>MAX</strong> · Asesoría Empresarial Especializada<br>Prevención, seguridad y confianza.</p>
                         <nav aria-label="Navegación del pie de página">
